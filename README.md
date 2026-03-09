@@ -22,6 +22,8 @@
 
 <h3>📰 News</h3>
 
+<strong>2026-03-09: 🚀 VibeVoice-Realtime now supports OpenAI-compatible TTS API for easy integration with existing applications.</strong>
+
 <strong>2026-03-06: 🚀 VibeVoice ASR is now part of a <a href="https://github.com/huggingface/transformers/releases/tag/v5.3.0">Transformers release</a>! You can now use our speech recognition model directly through the Hugging Face Transformers library for seamless integration into your projects.</strong>
 
 <strong>2026-01-21: 📣 We open-sourced <a href="docs/vibevoice-asr.md"><strong>VibeVoice-ASR</strong></a>, a unified speech-to-text model designed to handle 60-minute long-form audio in a single pass, generating structured transcriptions containing Who (Speaker), When (Timestamps), and What (Content), with support for User-Customized Context. Try it in [Playground](https://aka.ms/vibevoice-asr)</strong>.
@@ -170,6 +172,7 @@ VibeVoice-Realtime is a **lightweight real‑time** text-to-speech model support
 - Real-time TTS (~300 milliseconds first audible latency)
 - Streaming text input
 - Robust long-form speech generation (~10 minutes)
+- OpenAI-compatible API endpoint (/v1/audio/speech) for seamless integration
 
 [📖 Documentation](docs/vibevoice-realtime-0.5b.md) | [🤗 Hugging Face](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B) | [🚀 Colab](https://colab.research.google.com/github/microsoft/VibeVoice/blob/main/demo/vibevoice_realtime_colab.ipynb)
 

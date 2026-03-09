@@ -364,7 +364,7 @@ class OpenAITTSRequest(BaseModel):
     model: str
     voice: Optional[str] = None
     input: str
-    response_format: Optional[str] = "mp3"
+    response_format: Optional[str] = "wav"
 
 
 def streaming_tts(text: str, **kwargs) -> Iterator[np.ndarray]:

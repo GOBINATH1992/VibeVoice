@@ -111,12 +111,22 @@ Due to network latency, the time when audio playback is heard may exceed the ~30
 ```bash
 python demo/vibevoice_realtime_demo.py --model_path microsoft/VibeVoice-Realtime-0.5B
 ```
-### Usage 2: Serve via OpenAI Compatabile API
+Tip: Just try it on [Colab](https://colab.research.google.com/github/microsoft/VibeVoice/blob/main/demo/vibevoice_realtime_colab.ipynb).
+
+### Usage 2: Serve via OpenAI Compatible API
 ```
 curl -X POST http://localhost:3000/v1/audio/speech -H "Content-Type: application/json" -d '{"model":"vibevoice","voice":"en-Carter_man","input":"Hello world!" }' --output out.wav
 ```
 
-Tip: Just try it on [Colab](https://colab.research.google.com/github/microsoft/VibeVoice/blob/main/demo/vibevoice_realtime_colab.ipynb).
+This endpoint is compatible with OpenAI's TTS API. It accepts the following parameters:
+- `model`: Set to "vibevoice" (required)
+- `input`: The text to synthesize (required)
+- `voice`: The voice to use, e.g., "en-Carter_man" (optional)
+- `response_format`: Audio format, defaults to "wav" (optional)
+
+The response is a WAV audio file streamed directly. Note: The server must be running with the web demo (e.g., via `python demo/web/app.py`).
+
+
 
 ### Usage 2: Inference from files directly
 ```bash
