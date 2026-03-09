@@ -2,6 +2,10 @@ import datetime
 import builtins
 import asyncio
 import json
+from pydantic import BaseModel
+from typing import Optional
+import io
+import wave
 import os
 import threading
 import traceback
@@ -11,8 +15,8 @@ from typing import Any, Callable, Dict, Iterator, Optional, Tuple, cast
 
 import numpy as np
 import torch
-from fastapi import FastAPI, WebSocket
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, WebSocket, Request
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.websockets import WebSocketDisconnect, WebSocketState
 
@@ -356,6 +360,13 @@ async def _startup() -> None:
     print("[startup] Model ready.")
 
 
+class OpenAITTSRequest(BaseModel):
+    model: str
+    voice: Optional[str] = None
+    input: str
+    response_format: Optional[str] = "mp3"
+
+
 def streaming_tts(text: str, **kwargs) -> Iterator[np.ndarray]:
     service: StreamingTTSService = app.state.tts_service
     yield from service.stream(text, **kwargs)
@@ -512,4 +523,21 @@ def get_config():
         "voices": voices,
         "default_voice": service.default_voice_key,
     }
+
+@app.post("/v1/audio/speech")
+async def openai_tts(request: OpenAITTSRequest) -> StreamingResponse:
+    """OpenAI‑compatible TTS endpoint returning WAV audio."""
+    service: StreamingTTSService = app.state.tts_service
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)  # 16‑bit PCM
+        wf.setframerate(service.sample_rate)
+        for chunk in service.stream(request.input,
+                                    voice_key=request.voice,
+                                    inference_steps=None):
+            pcm = service.chunk_to_pcm16(chunk)
+            wf.writeframes(pcm)
+    buf.seek(0)
+    return StreamingResponse(buf, media_type="audio/wav")
 

@@ -111,6 +111,10 @@ Due to network latency, the time when audio playback is heard may exceed the ~30
 ```bash
 python demo/vibevoice_realtime_demo.py --model_path microsoft/VibeVoice-Realtime-0.5B
 ```
+### Usage 2: Serve via OpenAI Compatabile API
+```
+curl -X POST http://localhost:3000/v1/audio/speech -H "Content-Type: application/json" -d '{"model":"vibevoice","voice":"en-Carter_man","input":"Hello world!" }' --output out.wav
+```
 
 Tip: Just try it on [Colab](https://colab.research.google.com/github/microsoft/VibeVoice/blob/main/demo/vibevoice_realtime_colab.ipynb).
 
